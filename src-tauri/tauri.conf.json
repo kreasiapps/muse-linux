@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Muse",
+  "version": "0.1.1",
+  "identifier": "id.stb.muse-linux",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Muse",
+        "url": "https://muse.ai",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 480,
+        "minHeight": 600,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "appimage"],
+    "icon": ["icons/icon.png"],
+    "category": "Utility",
+    "shortDescription": "Muse di desktop Linux",
+    "longDescription": "Wrapper Tauri ringan untuk Muse (muse.ai). Proyek komunitas, bukan aplikasi resmi Meta."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "muse-linux",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Wrapper desktop Linux (Tauri) untuk Muse di muse.ai — proyek komunitas, bukan aplikasi resmi Meta.",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}
