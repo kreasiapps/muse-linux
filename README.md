@@ -9,6 +9,15 @@ tanpa Electron yang berat.
 
 ## Fitur
 
+- **Multi akun (v0.2.0):** beberapa akun Muse dalam satu aplikasi, tiap akun
+  folder data WebView sendiri (cookie/sesi/localStorage terpisah total,
+  seperti profil Chrome). Login sekali per akun, pindah tanpa logout-login.
+  Menu tray berisi daftar akun (centang = aktif), **Tambah Akun**, dan
+  **Kelola Akun…** (ganti nama mis. "Pribadi"/"Kreasi", hapus akun beserta
+  sesinya). Pintasan **Ctrl+Alt+1..9** pindah akun; di Wayland pakai
+  `muse-linux --account 2` lewat pintasan kustom desktop. Akun aktif
+  terakhir diingat, dan akun pertama memakai folder data versi lama
+  sehingga sesi yang sudah login tetap terbawa
 - Jendela native membuka muse.ai, sesi login tersimpan
 - Tray icon: klik untuk tampil/sembunyi, menu Keluar
 - Tutup jendela = sembunyi ke tray (tidak keluar)
@@ -17,7 +26,7 @@ tanpa Electron yang berat.
 - Single-instance: menjalankan aplikasi lagi tidak membuka jendela kedua,
   melainkan menampilkan jendela yang sudah ada
 - Paket `.deb` dan AppImage
-- Ikon aplikasi avatar Muse batik (v0.1.1)
+- Ikon aplikasi avatar Muse batik
 
 ## Cara 1 — Build di cloud (tanpa install Rust)
 
@@ -61,7 +70,7 @@ Mode pengembangan: `npm run dev`.
   muse-linux --toggle
   ```
 
-  (atau path AppImage-nya, mis. `~/Apps/Muse_0.1.1_amd64.AppImage --toggle`).
+  (atau path AppImage-nya, mis. `~/Apps/Muse_0.2.0_amd64.AppImage --toggle`).
   Berkat single-instance, perintah itu men-toggle jendela yang sudah berjalan.
 - **Tray di GNOME:** GNOME polos tidak menampilkan tray icon; perlu ekstensi
   AppIndicator/KStatusNotifierItem. Tanpa tray, aplikasi tetap bisa

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kelola Akun — Muse</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; background: #14141c; color: #f0ead8;
+         margin: 0; padding: 20px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.sub { color: #b8b2a0; font-size: 13px; margin: 0 0 16px; line-height: 1.5; }
+  .acct { display: flex; align-items: center; gap: 8px; background: #1e1e2a;
+          border: 1px solid #33334a; border-radius: 10px; padding: 10px 12px;
+          margin-bottom: 10px; }
+  .acct.active { border-color: #ff8a3d; }
+  .acct .name { flex: 1; font-weight: 600; min-width: 0; overflow: hidden;
+                text-overflow: ellipsis; white-space: nowrap; }
+  .badge { font-size: 11px; color: #14141c; background: #ff8a3d; border-radius: 99px;
+           padding: 2px 8px; font-weight: 700; }
+  .key { font-size: 11px; color: #8f8a7a; }
+  button { background: #2a2a3d; color: #f0ead8; border: 1px solid #44445e;
+           border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+  button:hover { background: #363650; }
+  button.danger { color: #ff9d9d; }
+  .add { display: flex; gap: 8px; margin-top: 16px; }
+  input { flex: 1; background: #1e1e2a; color: #f0ead8; border: 1px solid #44445e;
+          border-radius: 8px; padding: 8px 10px; font-size: 14px; min-width: 0; }
+  #msg { color: #ff9d9d; font-size: 13px; min-height: 18px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Kelola Akun</h1>
+<p class="sub">Setiap akun punya sesi login sendiri yang terpisah total.
+Pindah akun lewat menu tray atau pintasan <b>Ctrl+Alt+1</b>, <b>Ctrl+Alt+2</b>, dst.
+Menghapus akun juga menghapus sesi loginnya.</p>
+<div id="list"></div>
+<div class="add">
+  <input id="newname" placeholder="Nama akun baru, mis. Kreasi" maxlength="40">
+  <button id="addbtn">＋ Tambah Akun</button>
+</div>
+<div id="msg"></div>
+<script>
+  const invoke = window.__TAURI__.core.invoke;
+  const list = document.getElementById('list');
+  const msg = document.getElementById('msg');
+
+  async function refresh() {
+    const data = await invoke('get_accounts');
+    list.innerHTML = '';
+    data.accounts.forEach((acct, i) => {
+      const row = document.createElement('div');
+      row.className = 'acct' + (acct.id === data.active ? ' active' : '');
+
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = acct.name;
+      row.appendChild(name);
+
+      if (acct.id === data.active) {
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = 'AKTIF';
+        row.appendChild(badge);
+      }
+      const key = document.createElement('span');
+      key.className = 'key';
+      key.textContent = 'Ctrl+Alt+' + (i + 1);
+      row.appendChild(key);
+
+      const open = document.createElement('button');
+      open.textContent = 'Buka';
+      open.onclick = async () => { await invoke('switch_account', { id: acct.id }); refresh(); };
+      row.appendChild(open);
+
+      const rename = document.createElement('button');
+      rename.textContent = 'Ganti Nama';
+      rename.onclick = async () => {
+        const baru = prompt('Nama baru untuk akun ini:', acct.name);
+        if (baru === null) return;
+        try { await invoke('rename_account', { id: acct.id, name: baru }); }
+        catch (e) { msg.textContent = e; }
+        refresh();
+      };
+      row.appendChild(rename);
+
+      const del = document.createElement('button');
+      del.className = 'danger';
+      del.textContent = 'Hapus';
+      del.onclick = async () => {
+        if (!confirm('Hapus akun "' + acct.name + '"?\nSesi login akun ini akan ikut terhapus.')) return;
+        try { await invoke('delete_account', { id: acct.id }); }
+        catch (e) { msg.textContent = e; }
+        setTimeout(refresh, 300);
+      };
+      row.appendChild(del);
+
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('addbtn').onclick = async () => {
+    const input = document.getElementById('newname');
+    await invoke('create_account', { name: input.value || null });
+    input.value = '';
+    setTimeout(refresh, 300);
+  };
+  document.getElementById('newname').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('addbtn').click();
+  });
+
+  refresh();
+</script>
+</body>
+</html>

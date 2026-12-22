@@ -1,1 +1,16 @@
-{"$schema":"../gen/schemas/desktop-schema.json","description":"Capability untuk jendela utama. Sengaja TANPA daftar remote URL: konten muse.ai yang dimuat di WebView tidak boleh mengakses API native Tauri.","identifier":"default","permissions":["core:default"],"windows":["main"]}
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "Capability hanya untuk jendela lokal pengelola akun. Jendela muse.ai (acct-*) sengaja tidak tercantum: konten remote tidak boleh mengakses API native Tauri.",
+  "identifier": "default",
+  "permissions": [
+    "core:default",
+    "allow-get-accounts",
+    "allow-switch-account",
+    "allow-create-account",
+    "allow-rename-account",
+    "allow-delete-account"
+  ],
+  "windows": [
+    "accounts"
+  ]
+}

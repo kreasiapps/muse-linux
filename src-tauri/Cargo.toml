@@ -1,6 +1,6 @@
 [package]
 name = "muse-linux"
-version = "0.1.1"
+version = "0.2.0"
 description = "Wrapper desktop Linux untuk Muse (muse.ai)"
 edition = "2021"
 
